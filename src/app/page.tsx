@@ -1,69 +1,304 @@
-import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+import { CoinLogo } from "@/components/coin-logo";
+import { SectionNav, Wordmark } from "@/components/landing";
+
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+const sections = [
+  { id: "inicio", label: "Inicio" },
+  { id: "como-funciona", label: "Cómo funciona", dark: true },
+  { id: "negocios", label: "Para restaurantes" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="relative flex-1 overflow-clip">
+      <SectionNav sections={sections} />
+
+      {/* Navbar flotante */}
+      <header className="fixed inset-x-0 top-4 z-20 mx-auto w-[min(100%-2.5rem,1180px)]">
+        <nav
+          className="flex h-16 items-center justify-between rounded-full border border-line px-3 pl-6 shadow-[var(--shadow-float)] backdrop-blur-xl"
+          style={{ background: "var(--glass)" }}
+        >
+          <Link href="/" className="text-lg font-semibold tracking-tight">
+            Parte
+          </Link>
+          <div className="hidden items-center gap-8 text-[0.9375rem] text-soft md:flex">
+            <a href="#como-funciona" className="transition-colors hover:text-text">
+              Cómo funciona
+            </a>
+            <a href="#negocios" className="transition-colors hover:text-text">
+              Para restaurantes
+            </a>
+          </div>
+          <Link href="/mesa/nueva" className="btn btn--dark !min-h-11 !px-5 text-[0.9375rem]">
+            Abrir mesa
+          </Link>
+        </nav>
+      </header>
+
+      {/* Inicio */}
+      <section id="inicio" className="relative isolate flex min-h-svh flex-col items-center justify-center px-5 pb-[4svh] pt-[calc(96px+2svh)]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="bg-grid absolute inset-0" />
+          <div
+            className="breathe absolute left-1/2 top-[6%] aspect-square w-[min(860px,100vw)] -translate-x-1/2 rounded-full blur-2xl"
+            style={{ background: "radial-gradient(circle, var(--glow-a) 0%, transparent 62%)" }}
+          />
+          <div
+            className="absolute -left-48 -top-24 aspect-square w-[640px] rounded-full blur-3xl"
+            style={{ background: "radial-gradient(circle, var(--glow-b) 0%, transparent 65%)" }}
+          />
+        </div>
+
+        <div className="flex flex-col items-center text-center">
+          <div className="rise" style={delay(80)}>
+            <div className="float">
+              <CoinLogo
+                size={260}
+                priority
+                className="h-auto w-[clamp(130px,min(50vw,27svh),270px)] drop-shadow-[0_18px_40px_rgba(207,164,58,0.35)]"
+              />
+            </div>
+          </div>
+
+          <h1 className="mt-[1svh] text-[clamp(3.8rem,min(17vw,15svh),9rem)] font-bold leading-[0.95] tracking-[-0.045em]">
+            <Wordmark text="Parte" />
+            <span className="sr-only">Parte, divide la cuenta y paga con CoDi</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p
+            className="rise mt-[2svh] text-[clamp(0.75rem,1.4vw,0.95rem)] font-semibold uppercase tracking-[0.32em] text-gold-deep"
+            style={delay(900)}
+          >
+            Divide · Paga · Listo
+          </p>
+
+          <p
+            className="rise mt-[3svh] max-w-[38rem] text-[clamp(1rem,min(1.8vw,2.4svh),1.3rem)] leading-relaxed text-soft text-balance"
+            style={delay(1000)}
+          >
+            Parte divide la cuenta del restaurante a partir de una foto del ticket. Cada comensal marca lo
+            que pidió y paga su parte con CoDi, directo a la cuenta del negocio.
+          </p>
+
+          <div className="rise mt-[4svh] flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row" style={delay(1100)}>
+            <Link href="/mesa/nueva" className="btn btn--primary">
+              Abrir una mesa
+            </Link>
+            <a href="#como-funciona" className="btn btn--secondary">
+              Ver cómo funciona
+            </a>
+          </div>
+
+          <p className="rise mt-[3svh] text-sm text-muted" style={delay(1200)}>
+            Sin apps que instalar y sin comisión. Pagos CoDi mediante la API de Pey.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Cómo funciona */}
+      <section
+        id="como-funciona"
+        className="relative isolate flex min-h-svh flex-col justify-center pb-[5svh] pt-[calc(88px+3svh)] text-white"
+        style={{ background: "linear-gradient(165deg, #0f1c31 0%, #14294a 55%, #1b335a 100%)" }}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[-10%] top-[-20%] -z-10 aspect-square w-[700px] rounded-full blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(207,164,58,0.22) 0%, transparent 65%)" }}
+        />
+        <div className="mx-auto w-[min(100%-2.5rem,1180px)] sm:w-[min(100%-8rem,1180px)]">
+          <h2 className="text-center text-[clamp(2rem,min(4.6vw,6svh),3.6rem)] font-bold leading-tight tracking-[-0.035em] text-balance">
+            Así se divide una cuenta
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-[clamp(1rem,2.2svh,1.125rem)] text-white/70 text-balance">
+            Nadie hace cuentas en la servilleta y nadie se queda debiendo.
+          </p>
+
+          {/* En móvil: carrusel horizontal para que todo quepa en una pantalla */}
+          <ol className="-mx-5 mt-[6svh] flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] xl:mx-0 xl:grid xl:grid-cols-4 xl:gap-5 xl:overflow-visible xl:px-0 xl:pb-0">
+            <Step n={1} title="Foto al ticket" text="Parte lee los platillos y precios. Si algo no cuadra, lo corriges con un toque.">
+              <TicketMock />
+            </Step>
+            <Step n={2} title="Cada quien marca lo suyo" text="La mesa comparte un enlace. Lo que se pidió para todos se reparte solo.">
+              <PickMock />
+            </Step>
+            <Step n={3} title="Paga con CoDi" text="Cada persona recibe su cobro por el monto exacto con propina y paga desde su banco.">
+              <QrMock />
+            </Step>
+            <Step n={4} title="La mesa se cierra sola" text="El pago se confirma en el servidor y todos ven en vivo quién ya pagó.">
+              <PaidMock />
+            </Step>
+          </ol>
+          <p className="mt-2 text-center text-xs text-white/50 xl:hidden">Desliza para ver los 4 pasos</p>
         </div>
-      </main>
+      </section>
+
+      {/* Para restaurantes */}
+      <section id="negocios" className="flex min-h-svh flex-col">
+        <div className="flex flex-1 items-center pb-[5svh] pt-[calc(88px+3svh)]">
+          <div
+            className="mx-auto grid w-[min(100%-2.5rem,1180px)] items-center gap-10 sm:w-[min(100%-8rem,1180px)] rounded-[var(--r-lg)] border border-line p-7 sm:p-12 lg:grid-cols-[1.2fr_1fr]"
+            style={{ background: "linear-gradient(160deg, #ffffff 0%, #fbf5e4 100%)" }}
+          >
+            <div>
+              <h2 className="text-[clamp(1.8rem,min(3.5vw,5svh),2.8rem)] font-bold leading-tight tracking-[-0.03em] text-balance">
+                Para el restaurante, cero comisión y cero conciliación manual.
+              </h2>
+              <p className="mt-4 max-w-lg text-lg text-muted">
+                Cada pago llega directo a tu cuenta por CoDi y queda ligado a su mesa y a su comensal. Parte no
+                toca tu dinero.
+              </p>
+              <Link href="/mesa/nueva" className="btn btn--dark mt-8">
+                Abrir una mesa
+              </Link>
+            </div>
+            <dl className="grid grid-cols-3 gap-3 text-center sm:gap-4">
+              {[
+                ["0%", "comisión"],
+                ["En vivo", "confirmación"],
+                ["1 cobro", "por comensal"],
+              ].map(([v, l]) => (
+                <div key={l} className="card px-2 py-5">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="text-xl font-bold tracking-tight text-gold-deep sm:text-2xl">{v}</dd>
+                  <dd className="mt-1 text-xs text-muted sm:text-sm">{l}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <footer className="border-t border-line py-6">
+          <div className="mx-auto flex w-[min(100%-2.5rem,1180px)] flex-wrap items-center justify-between gap-3 text-sm text-muted sm:w-[min(100%-8rem,1180px)]">
+            <span className="font-semibold text-text">Parte</span>
+            <span>Integrado con CoDi mediante la API de Pey · Hackatón México 2026</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+  );
+}
+
+/* ───── Paso del flujo ───── */
+
+function Step({ n, title, text, children }: { n: number; title: string; text: string; children: ReactNode }) {
+  return (
+    <li className="flex w-[min(82%,320px)] shrink-0 snap-center flex-col xl:w-auto">
+      <div className="flex h-[clamp(200px,28svh,230px)] flex-col justify-center rounded-[var(--r-lg)] bg-white p-5 xl:p-6 text-text shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1">
+        {children}
+      </div>
+      <div className="mt-5 flex gap-3">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/12 text-sm font-semibold text-gold-hi">
+          {n}
+        </span>
+        <div>
+          <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
+          <p className="mt-1 leading-relaxed text-white/70">{text}</p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+/* ───── Ilustraciones de cada paso ───── */
+
+function TicketMock() {
+  const rows = [
+    ["Enchiladas verdes", "$145.00"],
+    ["Tacos al pastor", "$120.00"],
+    ["Guacamole", "$90.00"],
+    ["Aguas y cervezas", "$54.00"],
+  ];
+  return (
+    <div className="text-sm">
+      <div className="mb-2.5">
+        <p className="font-semibold">Ticket · Mesa 4</p>
+        <p className="text-xs text-muted">Leído de la foto</p>
+      </div>
+      <ul className="space-y-1">
+        {rows.map(([item, price]) => (
+          <li key={item} className="flex justify-between gap-2">
+            <span className="truncate text-soft">{item}</span>
+            <span className="tabular-nums">{price}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-2.5 flex justify-between border-t border-dashed border-line pt-2 font-semibold">
+        <span>Total</span>
+        <span className="tabular-nums">$409.00</span>
+      </div>
+    </div>
+  );
+}
+
+function PickMock() {
+  const rows: [string, string[]][] = [
+    ["Enchiladas verdes", ["A"]],
+    ["Tacos al pastor", ["L"]],
+    ["Guacamole", ["A", "C"]],
+  ];
+  return (
+    <div className="text-sm">
+      <p className="mb-2.5 font-semibold">¿Qué pediste?</p>
+      <ul className="space-y-2">
+        {rows.map(([item, who]) => (
+          <li key={item} className="flex items-center justify-between gap-2 rounded-xl bg-card-hi px-3 py-2">
+            <span className="truncate">{item}</span>
+            <span className="flex -space-x-1.5">
+              {who.map((w) => (
+                <span key={w} className="grid size-6 place-items-center rounded-full border-2 border-white bg-text text-[0.65rem] font-semibold text-white">
+                  {w}
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2.5 text-xs text-muted">Guacamole compartido entre 2</p>
+    </div>
+  );
+}
+
+function QrMock() {
+  // Patrón decorativo determinista, no es un QR real.
+  const cells = Array.from({ length: 81 }, (_, i) => (i * 37 + (i >> 2) * 11) % 7 < 3);
+  const finder = (r: number, c: number) => (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+  return (
+    <div className="flex items-center gap-4 xl:gap-5">
+      <div className="grid shrink-0 grid-cols-9 gap-[3px] rounded-xl border border-line p-2.5">
+        {cells.map((on, i) => {
+          const r = Math.floor(i / 9);
+          const c = i % 9;
+          const f = finder(r, c);
+          const center = f && r % 3 === 1 && c % 3 === 1;
+          return <span key={i} className={`size-[9px] rounded-[2px] ${center ? "bg-gold" : f || on ? "bg-text" : "bg-transparent"}`} />;
+        })}
+      </div>
+      <div className="min-w-0">
+        <p className="text-sm text-muted">Carla</p>
+        <p className="text-2xl font-bold tracking-tight tabular-nums">$136.50</p>
+        <p className="mt-1 text-xs text-muted">Incluye 10% de propina</p>
+      </div>
+    </div>
+  );
+}
+
+function PaidMock() {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <span className="grid size-14 place-items-center rounded-full bg-ok text-white shadow-[0_0_0_8px_var(--ok-soft)]">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      </span>
+      <p className="mt-3 text-lg font-bold">Mesa pagada</p>
+      <p className="text-sm text-muted">3 de 3 · $449.90 con propina</p>
+      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-fill">
+        <div className="h-full w-full rounded-full bg-gradient-to-r from-gold to-gold-hi" />
+      </div>
     </div>
   );
 }
