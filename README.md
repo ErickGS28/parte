@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Parte
 
-## Getting Started
+Cada quien paga lo suyo. Parte divide la cuenta del restaurante a partir de una foto del ticket: cada comensal marca lo que pidió y paga su parte con CoDi, directo a la cuenta del negocio.
 
-First, run the development server:
+Proyecto para el [Hackatón México 2026](https://hackatonmexico.com), integrado con CoDi mediante la [API de Pey](https://docs.pey.mx).
+
+## Cómo funciona
+
+1. **El mesero abre la mesa.** Toma foto al ticket y Gemini extrae los platillos y precios. Se revisan, se elige la propina y se abre la mesa.
+2. **La mesa se une.** Cada comensal escanea el código de la mesa con su celular y escribe su nombre. No hay que instalar nada.
+3. **Cada quien marca lo suyo.** Lo compartido se divide solo, al centavo, entre quienes lo marcaron.
+4. **Paga con CoDi.** Cada comensal recibe un QR CoDi o un cobro push a la app de su banco por su monto exacto con propina.
+5. **La mesa se cierra sola.** Pey confirma el pago por webhook y todas las pantallas se actualizan en vivo. Al cubrirse todos los platillos, la mesa queda pagada.
+
+El dinero va directo a la cuenta del restaurante. Parte no custodia, concentra ni dispersa fondos.
+
+## Uso de la API de Pey
+
+| Endpoint | Uso |
+|---|---|
+| `POST /codi/qr` | QR CoDi por comensal, con su monto, concepto y metadatos de mesa y comensal |
+| `POST /codi/pn` | Cobro push a la app bancaria del comensal |
+| `GET /transaction/codi/qr/{id}` | Consulta de respaldo si el webhook tarda |
+| Webhooks `codi.qr.payment_received` y `codi.pn.payment_received` | Confirmación del pago; marca al comensal como pagado y cierra la mesa |
+
+El webhook se verifica con [Standard Webhooks](https://www.standardwebhooks.com/) sobre el cuerpo crudo y es idempotente por `webhook-id` y `transactionId`.
+
+## Stack
+
+Next.js 16 (App Router, route handlers), React 19, TypeScript, Tailwind CSS 4, Gemini 2.5 Flash, `qrcode`, `standardwebhooks`, Vitest.
+
+## Correr en local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # y llena las variables
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm test` | Pruebas de la división de la cuenta |
+| `npm run build` | Build de producción |
+| `node --env-file=.env.local scripts/test-qr.mjs` | Crea un QR real de $0.01 para probar la API key |
+| `node scripts/build-logo.mjs` | Regenera el logo desde `assets/logo-source.svg` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para desarrollar sin credenciales de Pey válidas, agrega `PEY_MOCK=1` a `.env.local`. Aparece un botón "Simular pago" que imita el webhook. Este modo está desactivado en producción.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura
 
-## Learn More
+```
+src/
+  app/
+    page.tsx                 Landing
+    mesa/nueva/              Abrir mesa (foto del ticket y revisión)
+    mesa/[code]/             Pantalla del mesero
+    m/[code]/                Pantalla del comensal
+    api/
+      ticket/scan/           Lectura del ticket con Gemini
+      mesas/                 Crear mesa, unirse, elegir, cobrar
+      webhooks/pey/          Webhook de Pey
+  lib/
+    pey.ts                   Cliente de la API de Pey
+    mesa.ts                  Lógica de la mesa y los pagos
+    split.ts                 División exacta en centavos
+    gemini.ts                Lectura del ticket
+    store.ts                 Almacenamiento
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Seguridad
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Las API keys solo viven en el servidor.
+- Los montos se calculan en centavos y los valida el servidor; el cliente nunca fija lo que se cobra.
+- Cada comensal y el mesero tienen un token propio.
+- Límite de solicitudes por IP en los endpoints costosos.
+- Los logs solo guardan identificadores, nunca datos bancarios. El celular del cobro push no se guarda.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estado
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ver [`docs/STATUS.md`](docs/STATUS.md).
