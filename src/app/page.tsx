@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CoinLogo } from "@/components/coin-logo";
 import { SectionNav, Wordmark } from "@/components/landing";
+import { Brand } from "@/components/ui";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -9,7 +10,15 @@ const sections = [
   { id: "inicio", label: "Inicio" },
   { id: "como-funciona", label: "Cómo funciona", dark: true },
   { id: "negocios", label: "Para restaurantes" },
+  { id: "preguntas", label: "Preguntas", dark: true },
 ];
+
+const faqs = [
+  ["¿Cuánto cuesta?", "Parte no cobra comisión. Los pagos CoDi llegan directo a la cuenta del restaurante, sin intermediarios."],
+  ["¿Mis comensales tienen que instalar algo?", "No. Escanean el código de la mesa, marcan lo que pidieron y pagan con la app de su banco."],
+  ["¿Qué datos guarda Parte?", "Solo el nombre que escribe cada comensal y los platillos. Los datos bancarios nunca pasan por Parte; el celular del cobro push no se guarda."],
+  ["¿Cómo sé que alguien pagó?", "Pey confirma cada pago CoDi con un webhook firmado y la pantalla de la mesa se actualiza en vivo."],
+] as const;
 
 export default function Home() {
   return (
@@ -22,15 +31,16 @@ export default function Home() {
           className="flex h-16 items-center justify-between rounded-full border border-line px-3 pl-6 shadow-[var(--shadow-float)] backdrop-blur-xl"
           style={{ background: "var(--glass)" }}
         >
-          <Link href="/" className="text-lg font-semibold tracking-tight">
-            Parte
-          </Link>
+          <Brand />
           <div className="hidden items-center gap-8 text-[0.9375rem] text-soft md:flex">
             <a href="#como-funciona" className="transition-colors hover:text-text">
               Cómo funciona
             </a>
             <a href="#negocios" className="transition-colors hover:text-text">
               Para restaurantes
+            </a>
+            <a href="#preguntas" className="transition-colors hover:text-text">
+              Preguntas
             </a>
           </div>
           <Link href="/mesa/nueva" className="btn btn--dark !min-h-11 !px-5 text-[0.9375rem]">
@@ -171,10 +181,50 @@ export default function Home() {
             </dl>
           </div>
         </div>
-        <footer className="border-t border-line py-6">
-          <div className="mx-auto flex w-[min(100%-2.5rem,1180px)] flex-wrap items-center justify-between gap-3 text-sm text-muted sm:w-[min(100%-8rem,1180px)]">
-            <span className="font-semibold text-text">Parte</span>
-            <span>Integrado con CoDi mediante la API de Pey · Hackatón México 2026</span>
+      </section>
+
+      {/* Preguntas y pie */}
+      <section
+        id="preguntas"
+        className="relative isolate flex min-h-svh flex-col text-white"
+        style={{ background: "linear-gradient(165deg, #0f1c31 0%, #14294a 100%)" }}
+      >
+        <div className="flex flex-1 items-center pb-[5svh] pt-[calc(88px+3svh)]">
+          <div className="mx-auto grid w-[min(100%-2.5rem,1180px)] gap-10 sm:w-[min(100%-8rem,1180px)] lg:grid-cols-[1fr_1.4fr]">
+            <div>
+              <h2 className="text-[clamp(1.8rem,min(3.5vw,5svh),2.8rem)] font-bold leading-tight tracking-[-0.03em] text-balance">
+                Preguntas frecuentes
+              </h2>
+              <p className="mt-3 max-w-sm text-white/70">Lo que suelen preguntar los restaurantes y sus comensales antes de abrir la primera mesa.</p>
+              <Link href="/mesa/nueva" className="btn btn--primary mt-8">
+                Abrir una mesa
+              </Link>
+            </div>
+            <div className="divide-y divide-white/12 rounded-[var(--r-lg)] border border-white/12 bg-white/[0.04]">
+              {faqs.map(([q, a]) => (
+                <details key={q} className="group px-6 py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <span aria-hidden className="text-2xl font-light text-gold-hi transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-white/70">{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+        <footer className="border-t border-white/12 py-8">
+          <div className="mx-auto flex w-[min(100%-2.5rem,1180px)] flex-wrap items-center justify-between gap-4 text-sm text-white/60 sm:w-[min(100%-8rem,1180px)]">
+            <div className="flex items-center gap-3">
+              <span className="grid size-12 place-items-center rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
+                <CoinLogo size={34} className="h-auto w-[34px]" />
+              </span>
+              <div>
+                <p className="text-lg font-semibold leading-none text-white">Parte</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-gold-hi">Divide · Paga · Listo</p>
+              </div>
+            </div>
+            <p>Pagos CoDi mediante la API de Pey · Hackatón México 2026</p>
           </div>
         </footer>
       </section>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AppBar, Avatar, CheckIcon, ErrorNote, ProgressBar, QrCode, Spinner } from "@/components/ui";
+import { AppBar, AppFooter, Avatar, Brand, CheckIcon, ErrorNote, ProgressBar, QrCode, Spinner } from "@/components/ui";
 import { useOrigin } from "@/lib/client";
 import { money } from "@/lib/format";
 import type { PublicDiner, PublicMesa } from "@/lib/types";
@@ -195,6 +195,7 @@ function QrModal({ mesa, d, onClose, onPaid }: { mesa: PublicMesa; d: PublicDine
   return (
     <div role="dialog" aria-modal="true" aria-label={`Cobro de ${d.name}`} className="fixed inset-0 z-50 grid place-items-center bg-[rgba(15,28,49,0.55)] p-4 backdrop-blur-sm" onClick={onClose}>
       <div className="pop card w-full max-w-sm p-7 text-center" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-4 flex justify-center"><Brand href={`/mesa/${mesa.code}`} /></div>
         <p className="text-muted">{d.name} paga</p>
         <p className="text-4xl font-bold tracking-tight tabular-nums">{money(d.amountCents)}</p>
         <div className="mx-auto mt-5 w-fit rounded-3xl border border-line p-4">
@@ -233,6 +234,7 @@ function Shell({ code, children }: { code: string; children: React.ReactNode }) 
     <div className="flex min-h-svh flex-col bg-surface">
       <AppBar right={<span className="chip font-mono tracking-wider">{code?.toUpperCase()}</span>} />
       <main className="mx-auto w-[min(100%-2rem,1100px)] flex-1 py-8 sm:py-10">{children}</main>
+      <AppFooter />
     </div>
   );
 }

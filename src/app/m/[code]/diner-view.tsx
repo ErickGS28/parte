@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { CoinLogo } from "@/components/coin-logo";
-import { Avatar, CheckIcon, ErrorNote, ProgressBar, QrCode, Spinner } from "@/components/ui";
+import { AppFooter, Avatar, Brand, CheckIcon, ErrorNote, ProgressBar, QrCode, Spinner } from "@/components/ui";
 import { api, identity, useIdentity, type DinerIdentity } from "@/lib/client";
 import { money } from "@/lib/format";
 import type { PublicDiner, PublicMesa } from "@/lib/types";
@@ -440,7 +440,14 @@ function Paid({ mesa, d }: { mesa: PublicMesa; d: PublicDiner }) {
 function Frame({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
     <div className="flex min-h-svh flex-col bg-surface">
+      <header className="border-b border-line bg-white/80 backdrop-blur-xl">
+        <div className={`mx-auto flex h-14 items-center justify-between ${wide ? "w-[min(100%-2rem,640px)]" : "w-[min(100%-2rem,480px)]"}`}>
+          <Brand />
+          <span className="chip">Pago con CoDi</span>
+        </div>
+      </header>
       <main className={`mx-auto flex flex-1 flex-col pb-10 ${wide ? "w-[min(100%-2rem,640px)]" : "w-[min(100%-2rem,480px)]"}`}>{children}</main>
+      {!wide && <AppFooter narrow />}
     </div>
   );
 }

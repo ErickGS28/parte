@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { AppBar, ErrorNote, Spinner } from "@/components/ui";
+import { AppBar, AppFooter, ErrorNote, Spinner } from "@/components/ui";
 import { api, hostToken } from "@/lib/client";
 import { centsToInput, money, parseMoney } from "@/lib/format";
 
@@ -280,6 +280,7 @@ export default function NuevaMesa() {
           </section>
         )}
       </main>
+      <AppFooter />
     </div>
   );
 }

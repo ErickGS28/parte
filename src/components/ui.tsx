@@ -1,16 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useEffect, useState, type ReactNode } from "react";
 import { initials } from "@/lib/format";
 import { CoinLogo } from "./coin-logo";
 
-export function Brand({ href = "/" }: { href?: string }) {
+export function Brand({ href = "/", tagline = false }: { href?: string; tagline?: boolean }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-2 font-semibold tracking-tight">
+    <Link href={href} aria-label="Parte, inicio" className="inline-flex items-center gap-2.5 font-semibold tracking-tight">
       <CoinLogo size={34} className="h-auto w-[34px]" />
-      <span className="text-lg">Parte</span>
+      <span className="flex flex-col leading-none">
+        <span className="text-lg">Parte</span>
+        {tagline && <span className="mt-1 text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-gold-deep">Divide · Paga · Listo</span>}
+      </span>
     </Link>
   );
 }
@@ -27,6 +31,20 @@ export function AppBar({ right }: { right?: ReactNode }) {
   );
 }
 
+/** Pie de página con la marca, para las pantallas de la app. */
+export function AppFooter({ narrow = false }: { narrow?: boolean }) {
+  return (
+    <footer className="mt-auto border-t border-line bg-white/60 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className={`mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm text-muted ${narrow ? "w-[min(100%-2rem,480px)]" : "w-[min(100%-2rem,1100px)]"}`}>
+        <span className="inline-flex items-center gap-2 font-semibold text-text">
+          <Image src="/logo.svg" alt="" width={22} height={21} className="h-auto w-[22px]" />
+          Parte
+        </span>
+        <span>Pagos CoDi con Pey · Sin comisión · Parte no toca tu dinero</span>
+      </div>
+    </footer>
+  );
+}
 const avatarTones = [
   "bg-[#12233d] text-white",
   "bg-[#cfa43a] text-[#1a1405]",
