@@ -82,6 +82,6 @@ src/
 - Límite de solicitudes por IP en los endpoints costosos.
 - Los logs solo guardan identificadores, nunca datos bancarios. El celular del cobro push no se guarda.
 
-## Estado
+## Documentación
 
-Ver [`docs/STATUS.md`](docs/STATUS.md).
+Ver [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
