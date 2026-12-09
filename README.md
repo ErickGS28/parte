@@ -50,7 +50,7 @@ Para desarrollar sin credenciales de Pey válidas, agrega `PEY_MOCK=1` a `.env.l
 ## Despliegue (Vercel + Neon)
 
 1. Crea una base en [Neon](https://neon.tech) y copia la cadena de conexión (DATABASE_URL). La tabla se crea sola.
-2. Importa el repo en [Vercel](https://vercel.com) y define PEY_API_KEY, PEY_WEBHOOK_SECRET, GEMINI_API_KEY, DATABASE_URL y NEXT_PUBLIC_APP_URL.
+2. Importa el repo en [Vercel](https://vercel.com) y define PEY_API_KEY, PEY_WEBHOOK_SECRET, GEMINI_API_KEY, DATABASE_URL y APP_URL.
 3. En el portal de Pey, apunta el webhook a https://<dominio>/api/webhooks/pey.
 
 ## Estructura
