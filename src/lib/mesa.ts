@@ -9,6 +9,7 @@ const QR_TTL_S = 3600; // 1 hora: alcanza para una comida
 const PUSH_TTL_S = 600;
 const MAX_DINERS = 16;
 const MAX_ITEMS = 60;
+const MAX_UNITS = 120;
 const POLL_EVERY_MS = 6000;
 
 const id = () => randomBytes(9).toString("base64url");
@@ -45,18 +46,28 @@ export async function openMesa(input: {
   items: unknown;
 }): Promise<{ code: string; hostToken: string }> {
   const rawItems = Array.isArray(input.items) ? input.items : [];
-  const items = rawItems.slice(0, MAX_ITEMS).map((i: Record<string, unknown>) => ({
-    id: id(),
-    name: cleanText(i.name, 40),
-    qty: Math.max(1, Math.min(99, Math.round(Number(i.qty) || 1))),
-    priceCents: Math.round(Number(i.priceCents)),
-    claimedBy: [] as string[],
-  }));
+  // Cada unidad se vuelve su propio platillo para poder cobrarla a una persona distinta.
+  // El importe de la línea se reparte en centavos exactos entre sus unidades.
+  const items = rawItems.slice(0, MAX_ITEMS).flatMap((i: Record<string, unknown>) => {
+    const qty = Math.max(1, Math.min(99, Math.round(Number(i.qty) || 1)));
+    const total = Math.round(Number(i.priceCents));
+    const name = cleanText(i.name, 40);
+    if (!name || !Number.isInteger(total) || total <= 0 || total > 10_000_000) {
+      throw new HttpError(400, "Revisa los nombres y precios de los platillos.");
+    }
+    if (qty > total) throw new HttpError(400, `El importe de "${name}" es menor a un centavo por pieza.`);
+    const base = Math.floor(total / qty);
+    const extra = total - base * qty;
+    return Array.from({ length: qty }, (_, k) => ({
+      id: id(),
+      name: qty > 1 ? `${name.slice(0, 32)} (${k + 1}/${qty})` : name,
+      qty: 1,
+      priceCents: base + (k < extra ? 1 : 0),
+      claimedBy: [] as string[],
+    }));
+  });
   if (!items.length) throw new HttpError(400, "Agrega al menos un platillo.");
-  if (items.some((i) => !i.name || !Number.isInteger(i.priceCents) || i.priceCents <= 0 || i.priceCents > 10_000_000)) {
-    throw new HttpError(400, "Revisa los nombres y precios de los platillos.");
-  }
-  const tipBps = Number(input.tipBps);
+  if (items.length > MAX_UNITS) throw new HttpError(400, "La cuenta tiene demasiadas piezas (máximo 120).");  const tipBps = Number(input.tipBps);
   if (![0, 1000, 1500, 2000].includes(tipBps)) throw new HttpError(400, "Propina no válida.");
 
   const mesa: Mesa = {
