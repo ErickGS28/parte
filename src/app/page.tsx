@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CoinLogo } from "@/components/coin-logo";
 import { SectionNav, Wordmark } from "@/components/landing";
-import { Brand } from "@/components/ui";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const sections = [
   { id: "inicio", label: "Inicio" },
+  { id: "problema", label: "El problema" },
   { id: "como-funciona", label: "Cómo funciona", dark: true },
   { id: "negocios", label: "Para restaurantes" },
   { id: "preguntas", label: "Preguntas", dark: true },
@@ -26,12 +26,11 @@ export default function Home() {
       <SectionNav sections={sections} />
 
       {/* Navbar flotante */}
-      <header className="fixed inset-x-0 top-4 z-20 mx-auto w-[min(100%-2.5rem,1180px)]">
+      <header className="fixed inset-x-0 top-4 z-20 mx-auto w-[min(100%-2.5rem,820px)]">
         <nav
-          className="flex h-16 items-center justify-between rounded-full border border-line px-3 pl-6 shadow-[var(--shadow-float)] backdrop-blur-xl"
+          className="flex h-14 items-center justify-between rounded-full border border-line px-3 pl-6 shadow-[var(--shadow-float)] backdrop-blur-xl"
           style={{ background: "var(--glass)" }}
         >
-          <Brand />
           <div className="hidden items-center gap-8 text-[0.9375rem] text-soft md:flex">
             <a href="#como-funciona" className="transition-colors hover:text-text">
               Cómo funciona
@@ -43,7 +42,9 @@ export default function Home() {
               Preguntas
             </a>
           </div>
-          <Link href="/mesa/nueva" className="btn btn--dark !min-h-11 !px-5 text-[0.9375rem]">
+          {/* En móvil el único contenido es el CTA */}
+          <span className="text-[0.9375rem] font-semibold text-text md:hidden">Parte</span>
+          <Link href="/mesa/nueva" className="btn btn--primary !min-h-10 !px-5 text-[0.9375rem]">
             Abrir mesa
           </Link>
         </nav>
@@ -106,6 +107,85 @@ export default function Home() {
           <p className="rise mt-[3svh] text-sm text-muted" style={delay(1200)}>
             Sin apps que instalar y sin comisión. Pagos CoDi mediante la API de Pey.
           </p>
+        </div>
+      </section>
+
+      {/* El problema */}
+      <section id="problema" className="relative isolate flex flex-col justify-center py-[clamp(5rem,10svh,8rem)] px-5">
+        {/* Fondo sutil */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="bg-grid absolute inset-0 opacity-60" />
+        </div>
+
+        <div className="mx-auto w-[min(100%-2.5rem,1180px)] sm:w-[min(100%-8rem,1180px)]">
+          {/* Encabezado */}
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-[clamp(1.9rem,min(4vw,5.5svh),3.2rem)] font-bold leading-tight tracking-[-0.035em] text-balance">
+              Dividir la cuenta es más difícil de lo que debería
+            </h2>
+            <p className="mt-4 text-[clamp(1rem,2svh,1.125rem)] leading-relaxed text-muted text-balance">
+              Cada cena termina igual: alguien saca la calculadora, alguien no tiene efectivo, alguien pagó de más y nadie recuerda quién pidió qué.
+            </p>
+          </div>
+
+          {/* Tarjetas del dolor */}
+          <div className="mt-14 grid gap-4 sm:grid-cols-3">
+            <PainCard
+              icon={
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              }
+              title="«No traigo efectivo»"
+              text="La mitad de la mesa no trae billetes y el mesero no divide la cuenta. Alguien termina pagando todo y persiguiendo a los demás por días."
+            />
+            <PainCard
+              icon={
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                </svg>
+              }
+              title="Cuentas en la servilleta"
+              text="Dividir propina, platillos compartidos y descuentos a mano es un caos. Siempre hay un centavo de diferencia y alguien queda incómodo."
+            />
+            <PainCard
+              icon={
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              }
+              title="El mesero no puede ayudar"
+              text="Pedir cobros separados en hora pico incomoda a todos. Los restaurantes pierden tiempo y los comensales quedan con una experiencia fea al final de la cena."
+            />
+          </div>
+
+          {/* Escena de caos — ilustración tipográfica */}
+          <div className="mt-10 overflow-hidden rounded-[var(--r-lg)] border border-line bg-card p-6 sm:p-8 shadow-[var(--shadow-card)]">
+            <p className="mb-5 text-sm font-medium text-muted uppercase tracking-wide">La escena típica</p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { avatar: "A", color: "bg-[#12233d] text-white", msg: "Yo solo pedí las enchiladas" },
+                { avatar: "L", color: "bg-[#3b6ea5] text-white", msg: "El guacamole fue para todos ¿no?" },
+                { avatar: "C", color: "bg-[#cfa43a] text-[#1a1405]", msg: "¿Cuánto me toca con la propina?" },
+                { avatar: "M", color: "bg-[#8a6612] text-white", msg: "Esperen, yo pago y me mandan" },
+              ].map(({ avatar, color, msg }) => (
+                <div key={avatar} className="flex items-start gap-3 rounded-2xl bg-card-hi px-4 py-3">
+                  <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold ${color}`}>
+                    {avatar}
+                  </span>
+                  <p className="text-sm leading-snug text-soft">{msg}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[var(--gold-line)] bg-gold-soft px-5 py-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-gold-deep" aria-hidden>
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              <p className="text-sm font-medium text-gold-deep">
+                Parte termina con esto: cada quien paga exactamente lo suyo, en segundos, desde su banco.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -229,6 +309,22 @@ export default function Home() {
         </footer>
       </section>
     </main>
+  );
+}
+
+/* ───── Tarjeta de dolor ───── */
+
+function PainCard({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
+  return (
+    <div className="card flex flex-col gap-4 p-6">
+      <span className="grid size-11 place-items-center rounded-2xl bg-card-hi text-text">
+        {icon}
+      </span>
+      <div>
+        <h3 className="font-semibold tracking-tight text-text">{title}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+      </div>
+    </div>
   );
 }
 
